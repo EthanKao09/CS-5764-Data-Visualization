@@ -1,41 +1,30 @@
-# Snow and Cancelled Flights: US Flight Delays × Weather
+# Snow and cancelled flights (CS 5764 Information Visualization)
 
-**CS 5764 Information Visualization · Team "Deicers": Arjun Sivakumar, Pratham Jangra, Ethan (Shin Shyang) Kao**
+Group project with Arjun Sivakumar and Pratham Jangra. Live site: https://heller1729.github.io/flight-delays-weather
 
-🌐 **Live site: [heller1729.github.io/flight-delays-weather](https://heller1729.github.io/flight-delays-weather)**
+We joined BTS on-time data for 21.6 million arriving flights with NOAA monthly weather from the station at each airport. That covers 341 airports, 21 airlines and 2022 to 2024.
 
-An interactive D3 dashboard joining **21.6 million arriving flights** (BTS on-time data: 341 airports, 21 airlines, 2022–2024) with NOAA monthly weather from the station at each airport.
+## What we found
 
-## Key finding
+We started out asking how much weather causes delays. The answer turned out to be that it mostly causes cancellations.
 
-> **When snow comes, flights get cancelled, not just delayed.**
-> In winter months, cancellation rates climb from 1.8% with no snow to **8.9% with 24+ inches**. Delay minutes per flight rise only modestly (about 14 → 17), so delay data alone hides the impact: a cancelled flight records no delay minutes at all.
->
-> *Monthly data shows association, not cause.*
+- In winter, the cancellation rate goes from 1.8% in months with no snow to 8.9% in months with 24+ inches.
+- Delay minutes per flight only go from about 14 to 17.
+- A cancelled flight doesn't record any delay minutes, so looking at delays alone hides most of the impact.
 
-## How we built it
+This is monthly data, so it shows association, not cause.
 
-- **Data pipeline (Python + pandas):** matched each airport to its nearest NOAA station, cleaned and validated the data, and spot-checked 740 raw values.
-- **Stakeholder-driven design:** three LLM-played personas reviewed every claim across 3 interview rounds, generating 31 tracked follow-up requests:
-  - an FAA grants manager
-  - a corporate travel manager
-  - a skeptical former BTS analyst
-- **Changes the review forced:**
-  - The main claim moved from delay minutes to cancellations.
-  - We dropped a planned airline ranking after finding that Endeavor (Delta's regional carrier) cancelled more than Delta in 69% of 492 airport-months.
-- **Honest charts:**
-  - Each airport is compared with itself in snowier vs. less-snowy years.
-  - Missing snowfall shows as "not measured", never zero.
-  - Every rate shows its flight count.
+We also dropped an airline ranking we had planned. Endeavor, Delta's regional carrier, cancelled more than Delta itself in 69% of the 492 airport-months we checked. Ranking them as separate airlines would have been misleading.
 
-**Tech:** D3.js v7 · TopoJSON · Python · pandas · GitHub Pages
+## How it was built
 
-## Repo layout
+- Data cleaning and the airport-to-weather-station matching in Python/pandas.
+- The site uses D3 v7 and TopoJSON and is hosted on GitHub Pages.
+- Every rate on the site shows its flight count.
+- Months where snow wasn't measured say "not measured" instead of zero.
 
-```
-Dashboard Project Part 1/    Question ladder and measurable questions
-Dashboard Project Part 2/    Notebooks, stakeholder rounds, requirements spec
-Dashboard Project Part 3/    Site source, data pipeline and final report (zip)
-Dashboard Project Slides/    Final presentation
-Assignment 1, 2/             Earlier visualization assignments (Altair, pandas)
-```
+## Folders
+
+- `Dashboard Project Part 1`, `Part 2`, `Part 3`: questions, analysis notebooks and requirements, then the site source and final report (zip)
+- `Dashboard Project Slides`: final presentation
+- `Assignment 1`, `Assignment 2`: earlier assignments
