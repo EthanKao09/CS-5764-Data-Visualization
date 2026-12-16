@@ -2,6 +2,10 @@
 
 Group project with Arjun Sivakumar and Pratham Jangra. Live site: https://heller1729.github.io/flight-delays-weather
 
+![cancellations and delays by snowfall](Dashboard%20Project%20Slides/cancellations_by_snowfall.png)
+
+Slide from our final presentation. Cancellations climb sharply with snowfall, while delay minutes rise much less.
+
 We joined BTS on-time data for 21.6 million arriving flights with NOAA monthly weather from the station at each airport. That covers 341 airports, 21 airlines and 2022 to 2024.
 
 ## What we found
